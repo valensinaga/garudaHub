@@ -24,4 +24,10 @@ class Project extends Model
     {
         return $this->hasMany(Bid::class);
     }
+
+    public function isBiddingOpen(): bool
+    {
+        return $this->status === 'terbuka'
+            && $this->batas_lelang->copy()->endOfDay()->isFuture();
+    }
 }
