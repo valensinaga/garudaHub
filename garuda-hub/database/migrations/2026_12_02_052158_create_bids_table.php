@@ -6,27 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
-{
-    Schema::create('bids', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('project_id')->constrained()->cascadeOnDelete();
-        $table->foreignId('developer_id')->constrained('users')->cascadeOnDelete();
-        $table->decimal('price', 12, 2);
-        $table->unsignedInteger('duration_days');
-        $table->text('proposal');
-        $table->enum('status', ['pending', 'accepted', 'rejected'])->default('pending');
-        $table->timestamps();
+    {
+        Schema::create('bids', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('project_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('developer_id')->constrained('users')->cascadeOnDelete();
+            $table->unsignedBigInteger('harga');
+            $table->unsignedInteger('durasi');
+            $table->text('proposal');
+            $table->boolean('is_winner')->default(false);
+            $table->timestamps();
 
-        $table->unique(['project_id', 'developer_id']);
-    });
-}
+            $table->unique(['project_id', 'developer_id']);
+        });
+    }
 
-public function down(): void
-{
-    Schema::dropIfExists('bids');
-}
+    public function down(): void
+    {
+        Schema::dropIfExists('bids');
+    }
 };

@@ -6,26 +6,26 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
-{
-    Schema::create('projects', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('client_id')->constrained('users')->cascadeOnDelete();
-        $table->string('title');
-        $table->text('description');
-        $table->string('category');
-        $table->decimal('budget', 12, 2);
-        $table->dateTime('bid_deadline');
-        $table->enum('status', ['open', 'awarded', 'closed'])->default('open');
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('projects', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('client_id')->constrained('users')->cascadeOnDelete();
+            $table->string('judul', 200);
+            $table->text('deskripsi');
+            $table->string('kategori', 50);
+            $table->unsignedBigInteger('budget_min')->default(0);
+            $table->unsignedBigInteger('budget_max')->default(0);
+            $table->date('batas_lelang');
+            $table->enum('status', ['terbuka', 'ditutup'])->default('terbuka');
+            $table->timestamps();
 
-public function down(): void
-{
-    Schema::dropIfExists('projects');
-}
+            $table->index('status');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('projects');
+    }
 };
