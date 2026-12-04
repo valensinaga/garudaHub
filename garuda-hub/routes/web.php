@@ -5,6 +5,7 @@ use App\Http\Controllers\BidController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\RatingController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/projects');
@@ -22,6 +23,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/projects/create', [ProjectController::class, 'create'])->name('projects.create');
         Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
         Route::post('/projects/{project}/bids/{bid}/award', [BidController::class, 'award'])->name('bids.award');
+        Route::post('/projects/{project}/bids/{bid}/rating', [RatingController::class, 'store'])->name('ratings.store');
     });
 
     Route::get('/projects/{project}', [ProjectController::class, 'show'])
