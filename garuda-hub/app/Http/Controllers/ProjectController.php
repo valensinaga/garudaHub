@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Project;
+use App\Models\Rating;
 use Illuminate\Http\Request;
 
 class ProjectController extends Controller
@@ -29,9 +30,15 @@ class ProjectController extends Controller
 
     public function show(Project $project)
     {
-        $project->load(['client', 'bids.developer']);
+        $project->load(['client', 'bids.developer', 'bids.rating']);
 
-        return view('projects.show', compact('project'));
+        $averages = Rating::selectRaw('developer_id, AVG(score) as avg_score, COUNT(*) as total')
+            ->whereIn('developer_id', $project->bids->pluck('developer_id'))
+            ->groupBy('developer_id')
+            ->get()
+            ->keyBy('developer_id');
+
+        return view('projects.show', compact('project', 'averages'));
     }
 
     public function create()
